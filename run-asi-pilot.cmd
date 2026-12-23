@@ -1,0 +1,10 @@
+@echo off
+setlocal
+cd /d "%~dp0" || exit /b 1
+set "OPENBLAS_NUM_THREADS=1"
+if not exist ".venv\Scripts\python.exe" (
+    echo The project Python environment is missing.
+    exit /b 1
+)
+".venv\Scripts\python.exe" -u asi_pilot.py %*
+exit /b %errorlevel%
